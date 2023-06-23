@@ -1,6 +1,6 @@
 # 신발 주문 시스템 분석 - 도메인: Member
 
-진행 중
+완료
 
 ## **Context**
 
@@ -19,11 +19,13 @@
 
 <br>
 
-기능 요구사항을 구현함 뿐만아니라 도메인 주도 설계를 고려하여, Member 도메인을 설계해야한다.
+기능 요구사항을 구현함 뿐만아니라 `도메인 주도 설계`를 고려하여, Member 도메인을 설계해야한다.
+
+- 모든 계층의 의존성이 도메인 계층을 향한다는 측면에서 `클린아키텍처(Ports and Adapter)` 의 적용을 고려할 수 있다.
 
 <br><hr>
 
-## **Conclusion**
+## **Decision**
 
 식별한 기능적 요구사항을 반영하기 위해, `Member` 도메인의 `application` 와 `core` 를 다음 기준을 통해 구분지어 구현한다.
 
@@ -31,7 +33,6 @@
 - `core`: 도메인 로직을 모델링하는데 중점을 둔다.(필수 도메인 개념을 확인 할 수 있다.)
 
 <br>
-
 
 개발 진행 간, `Entity`, `Value Object`, `Domain Event` 및 `Exception` 을 개발하며, 공통으로 사용될 수 있는 정보는 `Common` 에 작성한다.
 
@@ -57,9 +58,58 @@
 
 <br>
 
+아키텍처 구조는 `클린아키텍처(Ports and Adapters)` 를 적용한다.
+
+- `input port`, `output port`, `Adapter` 를 구분하고, 모든 계층의 의존성이 `Domain` 계층을 향하도록 설계한다.
+
+<br>
+
+개발 진행 간 다음 사항은 고려되었으나 선택되지 못했다.
+
+- 설계적인 부분에 집중하여, 인증 부분은 지금 개발하는 것이 아닌, 추후에 개발하기로 하였다.(모든 기술을 처음 직접 사용해보는 만큼 선택과 집중을 하는 것이 좋다고 판단하였다.)
+- Member 도메인에서 활용할 수 있는 추가 식별한 기능은 해당 도메인이 개발된 후, domain-application을 통해 개발을 진행하기로 결정하였다.(현재 Member 도메인에서 각 도메인을 설계하고 작업하려고했으나, 중복되고 모놀리식 아키텍처의 장점(중복을줄인다.)를 잃어버리는 것이라 판단하여 하지 않았다.)
 
 <br><hr>
 
-## **Decision**
+## **Conclusion**
 
+![flow](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2Fqywjo%2FbtskQRDcx0e%2FZc52x65S7cKDA1hc4F25R0%2Fimg.png)
 
+`Request` 를 `MemberController`(웹 어댑터)에서 받아들이고, `input port` 인 `applicationService` 를 통해 도메인 계층에 접근한다.
+
+- 의존성은 반드시 `Domain-Core` 를 향한다.
+
+<br>
+
+> **스켈레톤(템플릿) 구성**
+
+![package structure](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2FbABcKX%2FbtskVLiZdIE%2FehmaOy7NCWetciwrv1UM0K%2Fimg.png)
+
+앞으로 추가적으로 개발될 템플릿을 확립한다. 기본적으로 `Controller`, `Data Access`, `Domain`, `Messaging` 의 하위 패키지구조를 갖는다.
+
+- **Controller**
+
+  `MVC패턴`에서 `Presentation` 계층으로도 불리는 `Controller` 계층은 `웹 어댑터`로써, 외부 요청을 받아들이며, `input port` 로 `내부 도메인(Domain-Core)`을 호출한다.
+
+  - `Exception` 의 경우 Controller 와 분리하여 관리한다.
+  
+- **Data Access**
+
+  영속성을 담당하는 패키지로 `DB` 와 관련된 `JPA Repository` 가 존재한다. `MVC패턴` 에서의 `Model` 에 해당한다. 하지만, 현 아키텍처에서 MVC 패턴과의 차이점으로는, Data Access 가 의존성의 최종 종착지가 아닌, Domain에 의존한다는 것이다.
+
+  - `entity`, `adapter`, `mapper`, `repository` 의 하위 패키지가 존재한다.
+
+- **Domain**
+
+  모든 계층의 의존성은 Domain으로 향하며, 도메인 계층은 외부 계층과는 분리되어야한다. 수정되어야 할 이유가 1가지가 되도록 설계한다. 도메인 에서는 식별한 도메인을 활용할 수 있는 `Service` 가 존재한다.
+
+  - `Application`, `Core` 의 하위 패키지가 존재한다.
+    - `Application` 은 내부에 `config`, `dto`, `handler`, `helper`, `mapper`, `ports` 의 추가 하위 패키지를 갖으며, 클린아키텍처(Ports and Adapters)애 따라 패키지를 구성한다.
+    - `Core` 는 `entity`, `event`, `exception`, `valueobject` 의 추가 하위 패키지를 갖으며, 분석한 도메인에 따라 도메인을 설계한다.
+
+- **Messaging**
+
+  이벤트 기반 아키텍처를 준수하기 위한, Messaging 관련 모듈이 모여있다. 이와 관련하여, 현 프로젝트에서는 `kafka` 를 사용한다.
+
+  - `listener`, `mapper`, `publisher` 의 하위 패키지가 존재하며, listener 의 경우 구독하는 이벤트가 없을 경우 비어있을 수 있다.
+  - 각 `Topic` 별 `MessagePublisher` 를 따로 구분지어 관리한다.
