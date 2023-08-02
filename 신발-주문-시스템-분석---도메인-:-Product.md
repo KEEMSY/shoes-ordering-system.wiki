@@ -54,7 +54,73 @@ Product 도메인 개발이 완료될 경우, 어느것이 더 표현력있는 �
 
 ## **Conclusion**
 
-진행 중
+개발 전, 결정했던 사항들에서 변경된 사항들은 다음과 같다.
+
+- 패키지 구조 변경 한다.(최종): `Adapater`, `Domain`
+- MemberKind 에 따른 접근 제어: Member 도메인의 기능의 부재로, 해당 기능 개발 시, 함꼐 추가한다.
+
+<hr>
+
+### **Domain**
+
+*[PR Link: Feature/product domain #2](https://github.com/KEEMSY/shoes-ordering-system/pull/2)*
+
+요구사항을 구현하기 위해 다음과 같이 설계하고 구현하였다.
+
+**Core**
+
+- Entity: Product
+- Event: ProductCreatedEvent, ProductUpdatedEvent
+- ValueObject: ProductCategory, ProductId
+
+<br>
+
+> Product 엔터티의 비즈니스 규칙
+
+- price 는 0.00 보다 작을 수 없다.
+- productCategory 는 유효한 카테고리만 사용 가능하다.
+
+<br>
+
+**Application**
+
+사전 요구사항에서의 유스케이스는 4개이며, 각 특성에 따라 Command, Query 로 서비스를 나누어 개발하였으며, Handler를 통해 각 유스케이스를 처리하였다.
+
+- CommandService: 제품 관리(생성, 수정)
+- QueryService: 상품 검색(특정, 카테고리)
+
+<br><hr>
+
+**Adapter-In: WebAdapter**
+
+*[PR Link: Feature/product adapter: Messaging, Web #5](https://github.com/KEEMSY/shoes-ordering-system/pull/5)*
+
+
+도메일 설계 시 유스케이스의 특성에 따라 Command 와 Query 나눈것처럼 Controller 또한 CommandController 와 QueryController 로 구분하였다.
+
+- CommandController: Product 생성 및 수정
+- QueryController: 단일 Product 조회 및 카테고리에 따른 Product 조회
+
+<br><hr>
+
+**Adapter-Out: DataAccess**
+
+*[PR Link: Feature/product adapter: DataAccess #3](https://github.com/KEEMSY/shoes-ordering-system/pull/3)*
+
+영속성 계층에 대한 구현으로, 기본적인 JPA 와 현 상황에서는 복잡한 쿼리가 존재하지 않으나, 미래의 복잡한 쿼리의 사용을 위한 Querydsl 을 추가하였다.
+
+- JPA: 기본적인 CRUD 및 간단힌 쿼리에 사용
+- Querydsl: 복잡한 쿼리에 사용할 수 있도록 추가
+
+<br><hr>
+
+**Adapter-Out: Messaging**
+
+*[PR Link: Feature/product adapter: Messaging, Web #5](https://github.com/KEEMSY/shoes-ordering-system/pull/5)*
+
+Product 도메인 개발 간, 추가된 이벤트는 다음과 같으며, .avsc 파일을 통해 Avro 클래스를 생성하였다.
+
+- create-product-request, update-product-request
 
 <br><hr>
 
