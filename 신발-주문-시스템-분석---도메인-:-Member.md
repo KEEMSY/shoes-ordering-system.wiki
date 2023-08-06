@@ -1,6 +1,6 @@
 # 신발 주문 시스템 분석 - 도메인: Member
 
-[Context](#context) | [Decision](#decision) | [Conclusion](#conclusion) | [개선해야 할 사항](#개선해야-할-사항)
+[Context](#context) | [Decision](#decision) | [Consequence](#consequence) | [개선해야 할 사항](#개선해야-할-사항)
 
 <hr>
 
@@ -75,7 +75,7 @@
 
 <br><hr>
 
-## **Conclusion**
+## **Consequence**
 
 ![flow](https://img1.daumcdn.net/thumb/R1280x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdn%2Fqywjo%2FbtskQRDcx0e%2FZc52x65S7cKDA1hc4F25R0%2Fimg.png)
 
