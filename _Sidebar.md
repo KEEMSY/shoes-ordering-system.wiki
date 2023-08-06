@@ -1,4 +1,4 @@
-## [Shose Ordering System](https://github.com/KEEMSY/shoes-ordering-system/wiki)
+## [Shoes Ordering System](https://github.com/KEEMSY/shoes-ordering-system/wiki)
 
 
 ## **Context**
