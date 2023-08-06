@@ -16,7 +16,7 @@
 
 <br><hr>
 
-## **Conclusion**
+## **Consequence**
 
 > **내부 아키텍처 설계**
 
