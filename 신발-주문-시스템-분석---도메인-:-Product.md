@@ -1,10 +1,17 @@
 # 신발 주문 시스템 분석 - 도메인: Product 1차 설계 및 구현
 
-[Context](#context) | [Decision](#decision) | [Conclusion](#conclusion) | [개선해야 할 사항](#개선해야-할-사항)
+상태: 완료
+
+날짜: 2023-08-06
+
+결정자: KEEMSY
+
 
 <hr>
 
-진행 중
+[Context](#context) | [Decision](#decision) | [Consequence](#consequence) | [개선해야 할 사항](#개선해야-할-사항)
+
+<hr>
 
 ## **Context**
 
@@ -52,9 +59,7 @@ Product 도메인 개발이 완료될 경우, 어느것이 더 표현력있는 �
 
 <br><hr>
 
-## **Conclusion**
-
-진행 중
+## **Consequence**
 
 개발 전, 결정했던 사항들에서 변경된 사항들은 다음과 같다.
 
