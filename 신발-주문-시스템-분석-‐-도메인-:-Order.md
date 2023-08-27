@@ -8,7 +8,7 @@
 
 <br><hr>
 
-[Context](#context) | [Decision](#decision) | [Conclusion](#conclusion) | [개선해야 할 사항](#개선해야-할-사항)
+[Context](#context) | [Decision](#decision) | [Consequence](#consequence) | [개선해야 할 사항](#개선해야-할-사항)
 
 <hr>
 
